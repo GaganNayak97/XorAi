@@ -28,7 +28,7 @@
       </div>
     </header>
 
-    <!-- Sidebar Menu (hidden by default) -->
+    <!-- Sidebar Menu -->
     <aside class="sidebar" id="sidebar">
       <div class="sidebar-header">
         <div class="logo">XOR</div>
@@ -53,18 +53,18 @@
     <!-- Main Content - Centered -->
     <main class="chat-main">
       <div class="chat-hero">
-        <!-- Files stack behind input card -->
-        <div class="files-stack" id="filesStack" aria-hidden="true">
-          <div class="file-paper file-1"></div>
-          <div class="file-paper file-2"></div>
-          <div class="file-paper file-3"></div>
+        <!-- Files stack above input card (like reference) -->
+        <div class="files-stack" id="filesStack">
+          <div class="file-layer file-1"></div>
+          <div class="file-layer file-2"></div>
+          <div class="file-layer file-3"></div>
         </div>
 
         <h1 class="hero-title">Complexity turned into Simplicity</h1>
 
-        <!-- Input Card -->
+        <!-- Input Card - Same as Reference -->
         <div class="input-card">
-          <span class="file-badge" id="fileCountBadge">0 files</span>
+          <span class="file-badge" id="fileCountBadge">3 files</span>
           <input type="text" id="mainInput" placeholder="Summarize, rephrase, convert...">
           <div class="input-left-icons">
             <button class="icon-btn filter-btn" id="filterBtn" aria-label="Filter options">
@@ -82,7 +82,7 @@
         <!-- Hidden file input -->
         <input type="file" id="fileInput" multiple accept="*" style="display: none;">
 
-        <!-- Filter Panel (right side overlay) -->
+        <!-- Filter Panel -->
         <div class="filter-panel" id="filterPanel">
           <div class="filter-header">
             <h3>Filter Options</h3>
