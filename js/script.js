@@ -1,5 +1,6 @@
-
-//jquery toggle class
+// ============================================
+// jQuery toggle class
+// ============================================
 $(document).on("click", ".jtc", function () {
   var $trigger = $(this);
   var targetSelector = $trigger.attr("jtc");
@@ -7,7 +8,6 @@ $(document).on("click", ".jtc", function () {
 
   if (!toggleClass) return;
 
-  // NEW RULE: jtc="empty" → self target
   if (targetSelector === "empty") {
     $trigger.toggleClass(toggleClass);
     return;
@@ -16,12 +16,10 @@ $(document).on("click", ".jtc", function () {
   if (!targetSelector) return;
 
   $(targetSelector).toggleClass(toggleClass);
-
 });
 
-//jquery remove class
+// jquery remove class
 $(document).on("click", ".jrc", function () {
-
   var $trigger = $(this);
   var targetSelector = $trigger.attr("jrc");
   var removeClass = $trigger.attr("rc");
@@ -29,12 +27,10 @@ $(document).on("click", ".jrc", function () {
   if (!targetSelector || !removeClass) return;
 
   $(targetSelector).removeClass(removeClass);
-
 });
 
-//jquery add class 
+// jquery add class
 $(document).on("click", ".jac", function () {
-
   var $trigger = $(this);
   var targetSelector = $trigger.attr("jac");
   var addClass = $trigger.attr("ac");
@@ -42,13 +38,10 @@ $(document).on("click", ".jac", function () {
   if (!targetSelector || !addClass) return;
 
   $(targetSelector).addClass(addClass);
-
 });
 
-
-//jquery add remove class custom code
+// jquery add remove class custom code
 $(document).on("click", ".jrac", function () {
-
   var $trigger = $(this);
   var targetSelector = $trigger.attr("jrac");
   var addClass = $trigger.attr("ac");
@@ -57,7 +50,6 @@ $(document).on("click", ".jrac", function () {
   if (!targetSelector) return;
 
   var $target = $(targetSelector);
-
   if (!$target.length) return;
 
   if (removeClass) {
@@ -67,32 +59,84 @@ $(document).on("click", ".jrac", function () {
   if (addClass) {
     $target.addClass(addClass);
   }
-
 });
 
-// Theme Toggle - Light/Dark Mode
+// ============================================
+// Chat Interface Button Functionality
+// ============================================
 (function() {
-  var toggle = document.querySelector('.theme-toggle');
-  if (!toggle) return;
+  // Theme Toggle
+  var themeToggle = document.querySelector('.theme-toggle');
+  if (themeToggle) {
+    function setTheme(isLight) {
+      if (isLight) {
+        document.body.classList.add('light-theme');
+        localStorage.setItem('theme', 'light');
+      } else {
+        document.body.classList.remove('light-theme');
+        localStorage.setItem('theme', 'dark');
+      }
+    }
 
-  function setTheme(isLight) {
-    if (isLight) {
-      document.body.classList.add('light-theme');
-      localStorage.setItem('theme', 'light');
+    var saved = localStorage.getItem('theme');
+    if (saved === 'light') {
+      setTheme(true);
+    }
+
+    themeToggle.addEventListener('click', function() {
+      var isLight = document.body.classList.contains('light-theme');
+      setTheme(!isLight);
+    });
+  }
+
+  // Send Button
+  var sendBtn = document.querySelector('.send-btn');
+  var mainInput = document.querySelector('.main-input');
+
+  function handleSend() {
+    var text = mainInput ? mainInput.value.trim() : '';
+    if (text) {
+      console.log('Message sent:', text);
+      mainInput.value = '';
+      alert('Message sent: ' + text);
     } else {
-      document.body.classList.remove('light-theme');
-      localStorage.setItem('theme', 'dark');
+      alert('Please type a message first!');
     }
   }
 
-  // Load saved theme
-  var saved = localStorage.getItem('theme');
-  if (saved === 'light') {
-    setTheme(true);
+  if (sendBtn) {
+    sendBtn.addEventListener('click', handleSend);
   }
 
-  toggle.addEventListener('click', function() {
-    var isLight = document.body.classList.contains('light-theme');
-    setTheme(!isLight);
-  });
+  if (mainInput) {
+    mainInput.addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') {
+        handleSend();
+      }
+    });
+  }
+
+  // Filter Button
+  var filterBtn = document.querySelector('.filter-btn');
+  if (filterBtn) {
+    filterBtn.addEventListener('click', function() {
+      alert('Filter options clicked!');
+    });
+  }
+
+  // Attach Button
+  var attachBtn = document.querySelector('.attach-btn');
+  if (attachBtn) {
+    attachBtn.addEventListener('click', function() {
+      alert('Attach file clicked!');
+    });
+  }
+
+  // Menu Button
+  var menuBtn = document.querySelector('.menu-btn');
+  if (menuBtn) {
+    menuBtn.addEventListener('click', function() {
+      alert('Menu clicked!');
+    });
+  }
 })();
