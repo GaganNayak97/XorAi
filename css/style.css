@@ -61,7 +61,7 @@ body.light-theme,
 }
 
 /* =========================================
-   Chat Interface Layout - Reference Match
+   Chat Interface Layout - Perfectly Centered
    ========================================= */
 
 .chat-app {
@@ -76,7 +76,7 @@ body.light-theme,
   position: relative;
 }
 
-/* Header */
+/* Header - Full width, items spaced */
 .chat-header {
   display: flex;
   align-items: center;
@@ -169,21 +169,21 @@ body.light-theme,
   background: var(--bc);
 }
 
-/* Theme Toggle - sun/moon visibility */
+/* Theme Toggle */
 .theme-toggle svg.sun { display: none; }
 .theme-toggle svg.moon { display: block; }
 
 body.light-theme .theme-toggle svg.sun { display: block; }
 body.light-theme .theme-toggle svg.moon { display: none; }
 
-/* Main Chat */
+/* Main Chat - Perfectly Centered */
 .chat-main {
   flex: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 33px;
+  padding: 0;
   overflow-y: auto;
   width: 100%;
   box-sizing: border-box;
@@ -194,13 +194,15 @@ body.light-theme .theme-toggle svg.moon { display: none; }
   flex-direction: column;
   align-items: center;
   text-align: center;
-  max-width: 800px;
   width: 100%;
+  max-width: 800px;
   margin: 0 auto;
   position: relative;
+  padding: 0 33px;
+  box-sizing: border-box;
 }
 
-/* Files stack behind input card (like reference image) */
+/* Files stack behind input card - Centered */
 .files-stack {
   position: absolute;
   top: -110px;
@@ -209,6 +211,7 @@ body.light-theme .theme-toggle svg.moon { display: none; }
   z-index: 0;
   display: flex;
   gap: -20px;
+  pointer-events: none;
 }
 
 .file-paper {
@@ -243,7 +246,7 @@ body.light-theme .file-paper {
   box-shadow: 0 7px 22px 0px rgba(0, 0, 0, 0.08);
 }
 
-/* Hero Title */
+/* Hero Title - Centered */
 .hero-title {
   font-size: 3.33em;
   font-weight: 500;
@@ -252,13 +255,15 @@ body.light-theme .file-paper {
   letter-spacing: -1px;
   position: relative;
   z-index: 1;
+  width: 100%;
+  text-align: center;
   background: linear-gradient(180deg, var(--c), var(--c1));
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
-/* Input Card - matches reference exactly */
+/* Input Card - Centered */
 .input-card {
   display: flex;
   align-items: center;
@@ -273,6 +278,8 @@ body.light-theme .file-paper {
   box-sizing: border-box;
   position: relative;
   z-index: 1;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 body.light-theme .input-card {
@@ -351,6 +358,7 @@ body.light-theme .send-btn svg {
   stroke: var(--b);
 }
 
+/* Hero Subtitle - Centered */
 .hero-subtitle {
   font-size: 0.88em;
   color: var(--c);
@@ -360,6 +368,10 @@ body.light-theme .send-btn svg {
   max-width: 500px;
   position: relative;
   z-index: 1;
+  width: 100%;
+  text-align: center;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 /* =========================================
@@ -382,6 +394,10 @@ body.light-theme .send-btn svg {
 
   .files-stack {
     top: -80px;
+  }
+
+  .chat-hero {
+    padding: 0 22px;
   }
 
   .input-card {
