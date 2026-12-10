@@ -61,7 +61,7 @@ body.light-theme,
 }
 
 /* =========================================
-   Chat Interface Layout
+   Chat Interface Layout - Reference Match
    ========================================= */
 
 .chat-app {
@@ -197,21 +197,68 @@ body.light-theme .theme-toggle svg.moon { display: none; }
   max-width: 800px;
   width: 100%;
   margin: 0 auto;
+  position: relative;
 }
 
+/* Files stack behind input card (like reference image) */
+.files-stack {
+  position: absolute;
+  top: -110px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 0;
+  display: flex;
+  gap: -20px;
+}
+
+.file-paper {
+  width: 120px;
+  height: 160px;
+  background: var(--c);
+  border-radius: 7px;
+  opacity: 0.08;
+  box-shadow: 0 7px 22px 0px rgba(0,0,0,0.3);
+  transform: rotate(-3deg);
+  position: relative;
+}
+
+.file-paper.file-1 {
+  z-index: 1;
+  transform: rotate(-3deg) translateX(0);
+}
+
+.file-paper.file-2 {
+  z-index: 2;
+  transform: rotate(0deg) translateX(-25px);
+}
+
+.file-paper.file-3 {
+  z-index: 3;
+  transform: rotate(3deg) translateX(-50px);
+}
+
+body.light-theme .file-paper {
+  background: var(--c);
+  opacity: 0.15;
+  box-shadow: 0 7px 22px 0px rgba(0, 0, 0, 0.08);
+}
+
+/* Hero Title */
 .hero-title {
   font-size: 3.33em;
   font-weight: 500;
   line-height: 1.33;
-  margin-bottom: 44px;
+  margin: 110px 0 44px 0;
   letter-spacing: -1px;
+  position: relative;
+  z-index: 1;
   background: linear-gradient(180deg, var(--c), var(--c1));
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
-/* Input Card */
+/* Input Card - matches reference exactly */
 .input-card {
   display: flex;
   align-items: center;
@@ -224,6 +271,8 @@ body.light-theme .theme-toggle svg.moon { display: none; }
   width: 100%;
   max-width: 600px;
   box-sizing: border-box;
+  position: relative;
+  z-index: 1;
 }
 
 body.light-theme .input-card {
@@ -309,6 +358,8 @@ body.light-theme .send-btn svg {
   line-height: 1.6;
   margin-top: 11px;
   max-width: 500px;
+  position: relative;
+  z-index: 1;
 }
 
 /* =========================================
@@ -326,6 +377,11 @@ body.light-theme .send-btn svg {
 
   .hero-title {
     font-size: 2.33em;
+    margin: 80px 0 33px 0;
+  }
+
+  .files-stack {
+    top: -80px;
   }
 
   .input-card {
