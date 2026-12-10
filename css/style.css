@@ -834,3 +834,11 @@ body.light-theme .toast {
     gap: 12px;
   }
 }
+
+/* =========================================
+   Hidden Utility Class - Temporarily hide elements
+   ========================================= */
+
+.hidden {
+  display: none !important;
+}
