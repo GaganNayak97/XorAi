@@ -2,7 +2,7 @@
    XorAI - Base CSS Variables (Dark Theme)
    ========================================= */
 :root {
-    --b: #0a0a0a;
+    --b: #000;
     --c: #ffffff;
     --c1: #333333;
     --bt: rgba(255, 255, 255, 0.08);
@@ -345,13 +345,14 @@ body.light-theme .theme-toggle svg.moon { display: none; }
 .file-layer {
   width: 150px;
   height: 200px;
-  background: var(--input-bg);
   border-radius: 12px;
   box-shadow: var(--card-shadow);
   position: relative;
   transform: rotate(-3deg);
   border: 1px solid var(--bc);
   opacity: 0.95;
+  object-fit: cover;
+  background: var(--input-bg);
 }
 
 .file-layer.file-1 {
