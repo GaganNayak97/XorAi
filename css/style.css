@@ -764,3 +764,230 @@ ccmu>d aa { display: grid; grid-template-columns: 22px auto; align-items: center
 ccmu { position: absolute; inset: 0; height: max-content; max-width: 277px; top: unset; transform: translateY(-73px); transition: .33s; opacity: 0; }
 ccmu>d bd>aa:nth-child(2) { margin: 0; }
 ccmu>d aa:hover { background: var(--bc); }
+
+/* =========================================
+   XorAI Chat Interface - Design Only
+   Uses existing CSS variables from :root
+   ========================================= */
+
+.chat-app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100%;
+  background: var(--b);
+  color: var(--c);
+  font-family: var(--font);
+  overflow: hidden;
+}
+
+/* Header */
+.chat-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px 33px;
+  background: var(--b);
+  z-index: 10;
+}
+
+.brand .logo {
+  font-size: 1.5em;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  background: linear-gradient(180deg, var(--c), var(--c1));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.search-bar {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  background: var(--bt);
+  border-radius: 7px;
+  padding: 7px 11px;
+  width: 260px;
+}
+
+.search-icon {
+  width: 17px;
+  height: 17px;
+  opacity: 0.55;
+}
+
+.search-bar input {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--c);
+  font-family: var(--font);
+  font-size: 0.77em;
+  width: 100%;
+}
+
+.menu-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.menu-btn svg {
+  width: 17px;
+  height: 17px;
+  stroke: var(--c);
+  opacity: 0.7;
+}
+
+/* Main Chat */
+.chat-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 33px;
+  overflow-y: auto;
+}
+
+.chat-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 700px;
+  width: 100%;
+}
+
+.hero-title {
+  font-size: 3.33em;
+  font-weight: 500;
+  line-height: 1.33;
+  margin-bottom: 44px;
+  letter-spacing: -1px;
+  background: linear-gradient(180deg, var(--c), var(--c1));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Input Card - matches reference design */
+.input-card {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  background: var(--c1);
+  border-radius: 33px;
+  padding: 11px 22px;
+  box-shadow: 0 7px 22px 0px rgba(0,0,0,0.3);
+  margin-bottom: 44px;
+  width: 100%;
+  max-width: 600px;
+}
+
+.file-badge {
+  font-size: 0.77em;
+  padding: 4px 11px;
+  border-radius: 11px;
+  background: var(--bt);
+  color: var(--c);
+  opacity: 0.8;
+  white-space: nowrap;
+}
+
+.main-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--c);
+  font-family: var(--font);
+  font-size: 0.88em;
+  padding: 7px 0;
+}
+
+.input-left-icons {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.icon {
+  width: 17px;
+  height: 17px;
+  stroke: var(--c);
+  opacity: 0.7;
+  cursor: pointer;
+}
+
+.icon:hover {
+  opacity: 1;
+}
+
+.send-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--b);
+  border: none;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  cursor: pointer;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.send-btn svg {
+  width: 17px;
+  height: 17px;
+  stroke: var(--c);
+}
+
+.send-btn:active {
+  transform: scale(0.95);
+}
+
+.hero-subtitle {
+  font-size: 0.88em;
+  color: var(--c);
+  opacity: 0.6;
+  line-height: 1.6;
+  margin-top: 11px;
+  max-width: 500px;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .chat-header {
+    padding: 11px 22px;
+  }
+  
+  .search-bar {
+    width: 180px;
+  }
+  
+  .hero-title {
+    font-size: 2.33em;
+  }
+  
+  .input-card {
+    padding: 11px 16px;
+    gap: 7px;
+  }
+  
+  .send-btn {
+    width: 33px;
+    height: 33px;
+  }
+  
+  .send-btn svg {
+    width: 14px;
+    height: 14px;
+  }
+}
