@@ -991,3 +991,119 @@ ccmu>d aa:hover { background: var(--bc); }
     height: 14px;
   }
 }
+
+/* =========================================
+   Light Theme - CSS Variables Only
+   No direct colors in component CSS
+   ========================================= */
+
+body.light-theme,
+.chat-app.light-theme {
+  --b: #ffffff;                    /* Light background */
+  --c: #111827;                    /* Dark text */
+  --c1: #4b5563;                   /* Secondary text */
+  --bt: rgba(0, 0, 0, 0.05);       /* Search bar bg */
+  --bt22: #e5e7eb;
+  --bg: #f3f4f6;
+  --bc: rgba(0, 0, 0, 0.1);        /* Border / hover */
+  --a: #2563eb;                    /* Accent blue */
+  --lg-bg-color: rgba(0, 0, 0, 0.04);
+  --lg-highlight: var(--c1);
+}
+
+/* Light theme overrides for specific components */
+.chat-app.light-theme .chat-header {
+  background: var(--b);
+  color: var(--c);
+}
+
+.chat-app.light-theme .search-bar {
+  background: var(--bt);
+}
+
+.chat-app.light-theme .search-bar input {
+  color: var(--c);
+}
+
+.chat-app.light-theme .search-icon,
+.chat-app.light-theme .menu-btn svg {
+  stroke: var(--c);
+  opacity: 0.6;
+}
+
+.chat-app.light-theme .menu-btn svg {
+  opacity: 0.6;
+}
+
+.chat-app.light-theme .hero-title {
+  background: linear-gradient(180deg, var(--c), var(--c1));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.chat-app.light-theme .input-card {
+  background: var(--b);
+  box-shadow: 0 7px 22px 0px rgba(0, 0, 0, 0.08);
+}
+
+.chat-app.light-theme .file-badge {
+  background: var(--bt);
+  color: var(--c);
+  opacity: 0.7;
+}
+
+.chat-app.light-theme .main-input {
+  color: var(--c);
+}
+
+.chat-app.light-theme .icon {
+  stroke: var(--c);
+  opacity: 0.6;
+}
+
+.chat-app.light-theme .icon:hover {
+  opacity: 1;
+}
+
+.chat-app.light-theme .send-btn {
+  background: var(--c);
+}
+
+.chat-app.light-theme .send-btn svg {
+  stroke: var(--b);
+}
+
+.chat-app.light-theme .hero-subtitle {
+  color: var(--c);
+  opacity: 0.6;
+}
+
+/* Theme Toggle Button */
+.theme-toggle {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 11px;
+}
+
+.theme-toggle svg {
+  width: 17px;
+  height: 17px;
+  stroke: var(--c);
+  opacity: 0.7;
+}
+
+.theme-toggle:hover {
+  opacity: 1;
+}
+
+.theme-toggle svg.sun { display: none; }
+.theme-toggle svg.moon { display: block; }
+
+body.light-theme .theme-toggle svg.sun { display: block; }
+body.light-theme .theme-toggle svg.moon { display: none; }

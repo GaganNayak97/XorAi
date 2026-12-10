@@ -69,3 +69,30 @@ $(document).on("click", ".jrac", function () {
   }
 
 });
+
+// Theme Toggle - Light/Dark Mode
+(function() {
+  var toggle = document.querySelector('.theme-toggle');
+  if (!toggle) return;
+
+  function setTheme(isLight) {
+    if (isLight) {
+      document.body.classList.add('light-theme');
+      localStorage.setItem('theme', 'light');
+    } else {
+      document.body.classList.remove('light-theme');
+      localStorage.setItem('theme', 'dark');
+    }
+  }
+
+  // Load saved theme
+  var saved = localStorage.getItem('theme');
+  if (saved === 'light') {
+    setTheme(true);
+  }
+
+  toggle.addEventListener('click', function() {
+    var isLight = document.body.classList.contains('light-theme');
+    setTheme(!isLight);
+  });
+})();
